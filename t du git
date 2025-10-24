@@ -1,0 +1,210 @@
+[1mdiff --git a/.gitignore.txt b/.gitignore.txt[m
+[1mdeleted file mode 100644[m
+[1mindex 1549212..0000000[m
+[1m--- a/.gitignore.txt[m
+[1m+++ /dev/null[m
+[36m@@ -1,13 +0,0 @@[m
+[31m-venv/[m
+[31m-venv_easyocr/[m
+[31m-__pycache__/[m
+[31m-*.pyc[m
+[31m-*.pyo[m
+[31m-*.pyd[m
+[31m-*.dll[m
+[31m-*.so[m
+[31m-*.dylib[m
+[31m-*.log[m
+[31m-.env[m
+[31m-.vscode/[m
+[31m-.idea/[m
+[1mdiff --git a/cartes/2.jpg b/cartes/2.jpg[m
+[1mdeleted file mode 100644[m
+[1mindex 8fd1559..0000000[m
+Binary files a/cartes/2.jpg and /dev/null differ
+[1mdiff --git a/cartes/3.jpg b/cartes/3.jpg[m
+[1mdeleted file mode 100644[m
+[1mindex 8b35fc0..0000000[m
+Binary files a/cartes/3.jpg and /dev/null differ
+[1mdiff --git a/cartes/4.jpg b/cartes/4.jpg[m
+[1mdeleted file mode 100644[m
+[1mindex a73d8a5..0000000[m
+Binary files a/cartes/4.jpg and /dev/null differ
+[1mdiff --git a/cartes/5.jpg b/cartes/5.jpg[m
+[1mdeleted file mode 100644[m
+[1mindex bef9e6b..0000000[m
+Binary files a/cartes/5.jpg and /dev/null differ
+[1mdiff --git a/cartes/6.jpg b/cartes/6.jpg[m
+[1mdeleted file mode 100644[m
+[1mindex 29b638e..0000000[m
+Binary files a/cartes/6.jpg and /dev/null differ
+[1mdiff --git a/cartes/7.jpg b/cartes/7.jpg[m
+[1mdeleted file mode 100644[m
+[1mindex 75f676c..0000000[m
+Binary files a/cartes/7.jpg and /dev/null differ
+[1mdiff --git a/cartes/8.jpg b/cartes/8.jpg[m
+[1mdeleted file mode 100644[m
+[1mindex 9497f58..0000000[m
+Binary files a/cartes/8.jpg and /dev/null differ
+[1mdiff --git a/cartes/9.jpg b/cartes/9.jpg[m
+[1mdeleted file mode 100644[m
+[1mindex 3ecd09e..0000000[m
+Binary files a/cartes/9.jpg and /dev/null differ
+[1mdiff --git a/cartes/back.jpg b/cartes/back.jpg[m
+[1mdeleted file mode 100644[m
+[1mindex 2f91426..0000000[m
+Binary files a/cartes/back.jpg and /dev/null differ
+[1mdiff --git a/cartes/begin.jpg b/cartes/begin.jpg[m
+[1mdeleted file mode 100644[m
+[1mindex 851cf09..0000000[m
+Binary files a/cartes/begin.jpg and /dev/null differ
+[1mdiff --git a/cartes/end_for.jpg b/cartes/end_for.jpg[m
+[1mdeleted file mode 100644[m
+[1mindex fd26419..0000000[m
+Binary files a/cartes/end_for.jpg and /dev/null differ
+[1mdiff --git a/cartes/for.jpg b/cartes/for.jpg[m
+[1mdeleted file mode 100644[m
+[1mindex b44226e..0000000[m
+Binary files a/cartes/for.jpg and /dev/null differ
+[1mdiff --git a/cartes/forward.jpg b/cartes/forward.jpg[m
+[1mdeleted file mode 100644[m
+[1mindex 42eedf1..0000000[m
+Binary files a/cartes/forward.jpg and /dev/null differ
+[1mdiff --git a/cartes/function.jpg b/cartes/function.jpg[m
+[1mdeleted file mode 100644[m
+[1mindex a494500..0000000[m
+Binary files a/cartes/function.jpg and /dev/null differ
+[1mdiff --git a/cartes/left.jpg b/cartes/left.jpg[m
+[1mdeleted file mode 100644[m
+[1mindex cde5ebc..0000000[m
+Binary files a/cartes/left.jpg and /dev/null differ
+[1mdiff --git a/cartes/right.jpg b/cartes/right.jpg[m
+[1mdeleted file mode 100644[m
+[1mindex e71e2d2..0000000[m
+Binary files a/cartes/right.jpg and /dev/null differ
+[1mdiff --git a/cartes/start.jpg b/cartes/start.jpg[m
+[1mdeleted file mode 100644[m
+[1mindex 7f0fed1..0000000[m
+Binary files a/cartes/start.jpg and /dev/null differ
+[1mdiff --git a/easy.py b/easy.py[m
+[1mdeleted file mode 100644[m
+[1mindex a308c3c..0000000[m
+[1m--- a/easy.py[m
+[1m+++ /dev/null[m
+[36m@@ -1,208 +0,0 @@[m
+[31m-import cv2[m
+[31m-import easyocr[m
+[31m-import numpy as np[m
+[31m-import os[m
+[31m-import time[m
+[31m-[m
+[31m-# -----------------------[m
+[31m-# CONFIGURATION[m
+[31m-# -----------------------[m
+[31m-CARD_KEYWORDS = {[m
+[31m-    'START': ['start', 'commencer'],[m
+[31m-    'LEFT': ['turn left', 'gauche', 'tourner a gauche', 'tourne à gauche'],[m
+[31m-    'RIGHT': ['turn right', 'droite', 'tourner a droite', 'tourne à droite'],[m
+[31m-    'FORWARD': ['forward', 'avancer', 'en avant'],[m
+[31m-    'BACK': ['backward', 'reculer', 'en arriere', 'en arrière'],[m
+[31m-    'FOR': ['begin of loop', 'debut de boucle', 'début de boucle'],[m
+[31m-    'END': ['end of loop', 'fin de boucle', 'end'],[m
+[31m-    'BEGIN': ['begin of function', 'debut de fonction', 'début de fonction'],[m
+[31m-    'FUNCTION': ['function', 'fonction'],[m
+[31m-    '2': ['two','deux'],[m
+[31m-    '3': ['three','trois'],[m
+[31m-    '4': ['four','quatre'],[m
+[31m-    '5': ['five','cinq'],[m
+[31m-    '6': ['six','six'],[m
+[31m-    '7': ['seven','sept'],[m
+[31m-    '8': ['eight','huit'],[m
+[31m-    '9': ['nine','neuf'][m
+[31m-}[m
+[31m-[m
+[31m-OCR_INTERVAL = 3[m
+[31m-OCR_WIDTH = 640[m
+[31m-CARD_IMG_SIZE = (80, 100)[m
+[31m-CARD_IMAGES_PATH = r"C:\Users\laloy\Desktop\Script\cartes"[m
+[31m-NEIGHBOR_FRAMES_TOLERANCE = 50  # ← augmenté pour mémoire plus longue[m
+[31m-[m
+[31m-# -----------------------[m
+[31m-# OCR[m
+[31m-# -----------------------[m
+[31m-reader = easyocr.Reader(['en','fr'], gpu=True)[m
+[31m-[m
+[31m-# -----------------------[m
+[31m-# UTILS[m
+[31m-# -----------------------[m
+[31m-def normalize_text(text):[m
+[31m-    return text.lower().strip()[m
+[31m-[m
+[31m-def match_keyword(text):[m
+[31m-    text = normalize_text(text)[m
+[31m-    for key, variants in CARD_KEYWORDS.items():[m
+[31m-        for v in variants:[m
+[31m-            if v in text:[m
+[31m-                return key.upper()[m
+[31m-    return None[m
+[31m-[m
+[31m-# -----------------------[m
+[31m-# DÉTECTION[m
+[31m-# -----------------------[m
+[31m-def detect_cards(frame):[m
+[31m-    results = reader.readtext(frame)[m
+[31m-    detected = [][m
+[31m-    for bbox, text, conf in results:[m
+[31m-        key = match_keyword(text)[m
+[31m-        if key:[m
+[31m-            bbox_int = [(int(pt[0]), int(pt[1])) for pt in bbox][m
+[31m-            x_center = (bbox_int[0][0] + bbox_int[2][0]) // 2[m
+[31m-            y_center = (bbox_int[0][1] + bbox_int[2][1]) // 2[m
+[31m-            detected.append({[m
+[31m-                "key": key,[m
+[31m-                "pos": (x_center, y_center),[m
+[31m-                "bbox": bbox_int,[m
+[31m-                "is_number": key.isdigit(),[m
+[31m-                "last_seen": 0,[m
+[31m-                "active": True[m
+[31m-            })[m
+[31m-    return detected[m
+[31m-[m
+[31m-# -----------------------[m
+[31m-# MÉMOIRE[m
+[31m-# -----------------------[m
+[31m-def update_memory(detected_cards, memory_nodes, frame_index):[m
+[31m-    # Met à jour les cartes existantes ou en ajoute de nouvelles[m
+[31m-    for card in detected_cards:[m
+[31m-        found = False[m
+[31m-        for node in memory_nodes:[m
+[31m-            if node["key"] == card["key"] and abs(node["pos"][0] - card["pos"][0]) < 100:[m
+[31m-                node["pos"] = card["pos"][m
+[31m-                node["last_seen"] = frame_index[m
+[31m-                node["active"] = True[m
+[31m-                found = True[m
+[31m-                break[m
+[31m-        if not found:[m
+[31m-            card["last_seen"] = frame_index[m
+[31m-            card["active"] = True[m
+[31m-            memory_nodes.append(card)[m
+[31m-[m
+[31m-    # Marquer comme inactives les cartes non vues récemment[m
+[31m-    for node in memory_nodes:[m
+[31m-        if frame_index - node["last_seen"] > NEIGHBOR_FRAMES_TOLERANCE:[m
+[31m-            node["active"] = False[m
+[31m-[m
+[31m-# -----------------------[m
+[31m-# LIGNE LOGIQUE[m
+[31m-# -----------------------[m
+[31m-def get_logical_line(memory_nodes, permanent_line):[m
+[31m-    # Màj positions avec les cartes encore actives[m
+[31m-    active_cards = [n for n in memory_nodes if not n["is_number"] and n["active"]][m
+[31m-    active_cards = sorted(active_cards, key=lambda n: n["pos"][0])[m
+[31m-[m
+[31m-    # Met à jour la ligne permanente[m
+[31m-    for c in active_cards:[m
+[31m-        keys = [n["key"] for n in permanent_line][m
+[31m-        if c["key"] not in keys:[m
+[31m-            permanent_line.append(c)[m
+[31m-[m
+[31m-    # Met à jour les positions si la carte existe déjà[m
+[31m-    for p in permanent_line:[m
+[31m-        for c in activ
