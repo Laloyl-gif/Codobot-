@@ -1,0 +1,13 @@
+venv/
+venv_easyocr/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.dll
+*.so
+*.dylib
+*.log
+.env
+.vscode/
+.idea/
