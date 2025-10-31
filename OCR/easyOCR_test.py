@@ -150,7 +150,7 @@ class App:
         self.memory_nodes = []
         self.function_memory = []
         self.scanning = False
-        self.cap = cv2.VideoCapture(0)
+        self.cap = cv2.VideoCapture(1)
         self.logical_line = []
         self.lower_line = []
         self.tk_images = []
